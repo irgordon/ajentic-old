@@ -27,7 +27,7 @@ Only requested work is authorized.
 ## Non-Negotiable Rules
 
 1. Do not create files that are not explicitly required.
-2. Do not implement logic that is not explicitly required.
+2. Do not implement logic that is not explicitly authorized by the current phase.
 3. Do not infer missing semantics from filenames, headings, or directory names.
 4. Do not widen schemas, policies, or protocol surfaces ahead of phase.
 5. Do not add dependencies unless explicitly required.
@@ -85,33 +85,57 @@ If a file does not satisfy one of those conditions, do not create it.
 
 Do not modify Cargo.toml, workspace manifests, or dependency declarations unless explicitly requested by the current phase prompt.
 
-## Rust Crate Rule
+## Rust Surface Rule
 
-In early phases, Rust surfaces are structural unless explicitly stated otherwise.
+Rust surfaces are structural until the current phase explicitly authorizes behavior.
 
-Allowed examples:
+When behavior is authorized:
+
+- behavior must exist only inside explicitly declared execution surfaces
+- contract types remain authoritative over behavior
+- behavior must not redefine, reshape, or reinterpret contract structures
+- behavior must not expand contract scope beyond the current phase
+
+Allowed examples in structural phases:
+
 - workspace manifest
 - minimal crate manifest
 - module declarations
-- placeholder `main`
-- placeholder `mod.rs`
+- placeholder main
+- placeholder mod.rs
+- contract type mirrors
 
-Not allowed unless explicitly requested:
-- domain structs
-- domain enums
-- protocol types
-- policy types
-- verifier functions
+Not allowed unless explicitly authorized:
+
 - execution logic
-- replay logic
+- state transition logic
+- orchestration logic
+- retry logic
+- scheduling logic
 - normalization logic
 - subprocess control logic
+- policy enforcement logic
 
 ## Module Wiring Rule
 
 Do not modify parent module wiring or crate exposure unless explicitly requested by the current phase prompt.
 
 Only declare modules inside the phase-authorized module surface.
+
+## Execution Boundary Rule
+
+Execution logic may be introduced only when explicitly authorized by the current phase.
+
+When execution is authorized:
+
+- execution must occur inside declared execution modules
+- execution must operate on existing contract types
+- execution must not mutate contract definitions
+- execution must not introduce implicit state transitions
+- execution must not create hidden control paths
+- execution must remain phase-scoped
+
+All execution behavior must be traceable to an explicit phase requirement.
 
 ## Contract Naming Rule
 
@@ -161,11 +185,31 @@ Do not turn placeholders into specifications unless explicitly requested.
 ## Workflow Rule
 
 In early phases, workflows may exist as placeholders.
+
 Do not convert them into real enforcement systems unless explicitly requested.
+
+## Determinism Rule
+
+All execution behavior must be deterministic with respect to:
+
+- input data
+- current state
+- configuration
+
+Execution must not:
+
+- rely on randomness
+- rely on system time unless explicitly authorized
+- perform hidden retries
+- perform implicit background work
+- produce nondeterministic output ordering
+
+Deterministic behavior is required unless the current phase explicitly authorizes nondeterminism.
 
 ## “Helpful” Behavior Ban
 
 Do not:
+
 - add utility files
 - add helper modules
 - add sample implementations
@@ -182,6 +226,7 @@ unless explicitly requested.
 Once the required files and allowed content exist, stop.
 
 Do not continue by:
+
 - filling placeholders
 - tightening schemas
 - enriching docs
@@ -199,6 +244,7 @@ Your output is incorrect if it does any of the following:
 - introduces future-phase structures
 - converts placeholders into implementations
 - relies on assumptions not explicitly authorized
+- introduces nondeterministic execution without authorization
 
 ## Success Condition
 
@@ -206,7 +252,7 @@ Your output is correct when it satisfies the current phase exactly, remains mini
 
 ## Operational Maxim
 
-Explicit beats implicit.
-Narrow beats broad.
-Minimal beats helpful.
+Explicit beats implicit.  
+Narrow beats broad.  
+Minimal beats helpful.  
 Phase-correct beats premature progress.
