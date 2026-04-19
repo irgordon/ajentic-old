@@ -136,7 +136,7 @@ fn parse_json_string(bytes: &[u8], start_quote: usize) -> Result<(String, usize)
                     _ => return Err(String::from("invalid escape in evidence snapshot id string")),
                 }
             }
-            b if b < 0x20 => {
+            ctrl_byte if ctrl_byte < 0x20 => {
                 return Err(String::from("control character in evidence snapshot id string"));
             }
             _ => {

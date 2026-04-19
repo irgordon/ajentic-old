@@ -122,7 +122,7 @@ fn hex_char(nibble: u8) -> char {
     match nibble & 0x0F {
         0..=9 => (b'0' + (nibble & 0x0F)) as char,
         10..=15 => (b'a' + ((nibble & 0x0F) - 10)) as char,
-        _ => '0',
+        _ => unreachable!("nibble is masked to 0x0F"),
     }
 }
 
@@ -256,7 +256,7 @@ impl<'a> CompactJsonParser<'a> {
                         }
                     }
                 }
-                byte if byte < 0x20 => {
+                ctrl_byte if ctrl_byte < 0x20 => {
                     return Err(String::from("control character found in JSON string"));
                 }
                 _ => {
