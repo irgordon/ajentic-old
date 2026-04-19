@@ -9,8 +9,9 @@
 
 AJENTIC is a new kind of platform for working with AI — one built for **trust, control, and reliability**.
 
-Most AI tools act like black boxes: they guess, they improvise, and they behave differently from one moment to the next.  
-AJENTIC takes the opposite approach. It gives AI a **clear set of rules**, a **safe workspace**, and a **transparent record of everything it does**, so teams can rely on it for real work, not just experiments.
+Most AI tools behave like black boxes: they guess, they improvise, and their output can shift from one moment to the next. A big part of that comes from real limits — models are constrained by compute, by GPU load, and by how much context they can actually process. If a prompt is vague or overloaded, the model may hallucinate or simply skip parts of what you asked for.
+
+AJENTIC takes a different approach. It gives AI a clear set of rules, a focused workspace, and a transparent record of every step it takes. The result is an AI that behaves consistently and can be trusted to follow through, even on long or complex tasks.
 
 At its core, AJENTIC provides a **controlled, deterministic, and auditable interface** between a language model and the environment it operates in.  
 That means every action is governed, every change is traceable, and every result can be reproduced.
