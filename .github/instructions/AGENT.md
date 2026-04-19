@@ -65,6 +65,12 @@ Overbuilding causes drift and contract damage.
 
 When uncertain, do less.
 
+## On-Disk Authority Rule
+
+When mirroring schemas, policies, or Rust types, always use the current on-disk repository files as the authoritative source.
+
+Do not rely on earlier prompt text, earlier drafts, or inferred intent when the repository contents differ.
+
 ## File Creation Rule
 
 For each created file, the file must satisfy one of these conditions:
@@ -74,6 +80,10 @@ For each created file, the file must satisfy one of these conditions:
 - required only to preserve an explicitly requested directory in Git
 
 If a file does not satisfy one of those conditions, do not create it.
+
+## Manifest Rule
+
+Do not modify Cargo.toml, workspace manifests, or dependency declarations unless explicitly requested by the current phase prompt.
 
 ## Rust Crate Rule
 
@@ -96,6 +106,39 @@ Not allowed unless explicitly requested:
 - replay logic
 - normalization logic
 - subprocess control logic
+
+## Module Wiring Rule
+
+Do not modify parent module wiring or crate exposure unless explicitly requested by the current phase prompt.
+
+Only declare modules inside the phase-authorized module surface.
+
+## Contract Naming Rule
+
+Do not rename fields, enums, or types when mirroring reviewed contracts.
+
+Rust names must preserve the reviewed contract vocabulary exactly, except where Rust enum capitalization requires idiomatic variant names preserved through serde renaming.
+
+## Rust Type Minimality Rule
+
+Rust type surfaces must be minimal.
+
+Do not expand the type graph beyond what the reviewed schema strictly requires.
+
+## Rust Code Creation Rule
+
+- When mirroring contracts into Rust, prefer the smallest type surface that preserves the schema exactly.
+- Reuse one enum per identical closed vocabulary within a file.
+- Reuse one struct per identical object shape within a file.
+- Do not generate distinct types that differ only by field path when their shapes are identical.
+- Do not use serde_json::Value for whole object fields when the schema says “object with arbitrary keys”; preserve object shape explicitly.
+- Keep Rust type names minimal and unambiguous; do not encode full field paths into type names.
+
+## Cross-File Vocabulary Reuse Rule
+
+If a closed vocabulary appears in multiple files, prefer reusing the same enum definition across those files unless the current phase prompt explicitly requires file-local types.
+
+Do not duplicate the same vocabulary under multiple enum names without phase-specific justification.
 
 ## Schema Rule
 
