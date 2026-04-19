@@ -43,8 +43,7 @@
     "intent",
     "rationale_summary",
     "expected_outcome",
-    "tool_call",
-    "fallback"
+    "tool_call"
   ],
   "additionalProperties": false
 }
