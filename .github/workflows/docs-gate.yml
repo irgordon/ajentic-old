@@ -1,0 +1,49 @@
+name: docs-gate
+
+on:
+  pull_request:
+    paths:
+      - 'README.md'
+      - 'docs/**'
+      - '.github/instructions/**'
+
+jobs:
+  docs-structure:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify required docs exist
+        run: |
+          test -f README.md
+          test -f docs/ARCHITECTURE.md
+          test -f docs/PLANNER_PROTOCOL.md
+          test -f docs/HARNESS_SCHEMA.md
+          test -f docs/VALIDATOR_BOUNDARY_MAP.md
+          test -f docs/NORMALIZATION_SPEC.md
+          test -f docs/EXECUTION_RULES.md
+          test -f docs/ESCALATION_POLICY.md
+          test -f docs/STATE_PACKET_SPEC.md
+
+      - name: Verify docs are non-empty
+        run: |
+          for f in \
+            README.md \
+            docs/ARCHITECTURE.md \
+            docs/PLANNER_PROTOCOL.md \
+            docs/HARNESS_SCHEMA.md \
+            docs/VALIDATOR_BOUNDARY_MAP.md \
+            docs/NORMALIZATION_SPEC.md \
+            docs/EXECUTION_RULES.md \
+            docs/ESCALATION_POLICY.md \
+            docs/STATE_PACKET_SPEC.md
+          do
+            test -s "$f"
+          done
+
+      - name: Placeholder notice
+        run: |
+          echo "Early docs gate validates presence and non-empty placeholder structure only."
+          echo "Heading and semantic enforcement will be added in later phases."
