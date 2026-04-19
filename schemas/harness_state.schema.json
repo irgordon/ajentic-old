@@ -51,10 +51,7 @@
           "id": { "type": "string" },
           "kind": { "type": "string" },
           "path": { "type": "string" },
-          "lines": {
-            "type": "array",
-            "items": { "type": "integer" }
-          },
+          "lines": { "type": "string" },
           "summary": { "type": "string" }
         },
         "required": ["id", "kind", "path", "lines", "summary"],
