@@ -17,20 +17,38 @@ jobs:
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Verify no third-party Rust dependencies in early phase
+      - name: Verify no third-party Rust dependencies in current phase
+        shell: bash
         run: |
-          python - <<'PY'
+          set -euo pipefail
+
+          python3 - <<'PY'
           from pathlib import Path
 
-          manifests = [Path("Cargo.toml"), Path("core/Cargo.toml"), Path("cli/Cargo.toml")]
+          manifests = sorted(Path(".").rglob("Cargo.toml"))
+
+          if not manifests:
+              raise SystemExit("no Cargo.toml files found")
+
+          forbidden_sections = (
+              "[dependencies]",
+              "[dev-dependencies]",
+              "[build-dependencies]",
+          )
 
           for manifest in manifests:
               text = manifest.read_text(encoding="utf-8")
-              if "[dependencies]" in text or "[dev-dependencies]" in text or "[build-dependencies]" in text:
-                  raise SystemExit(f"{manifest} contains dependency sections during early phase")
+              for section in forbidden_sections:
+                  if section in text:
+                      raise SystemExit(
+                          f"{manifest} contains forbidden dependency section {section} during current phase"
+                      )
           PY
 
-      - name: Placeholder notice
+      - name: Dependency surface notice
+        shell: bash
         run: |
-          echo "Early security workflow only checks dependency-surface minimality."
-          echo "Audit and supply-chain scanning will be added after real dependencies exist."
+          set -euo pipefail
+
+          echo "security validates dependency-surface minimality for the current phase."
+          echo "Audit and broader supply-chain scanning should be added only when external dependencies are authorized."
