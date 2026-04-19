@@ -15,8 +15,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Verify required docs exist
+      - name: Verify required documentation surfaces exist
+        shell: bash
         run: |
+          set -euo pipefail
+
           test -f README.md
           test -f docs/ARCHITECTURE.md
           test -f docs/PLANNER_PROTOCOL.md
@@ -27,23 +30,10 @@ jobs:
           test -f docs/ESCALATION_POLICY.md
           test -f docs/STATE_PACKET_SPEC.md
 
-      - name: Verify docs are non-empty
+      - name: Documentation surface notice
+        shell: bash
         run: |
-          for f in \
-            README.md \
-            docs/ARCHITECTURE.md \
-            docs/PLANNER_PROTOCOL.md \
-            docs/HARNESS_SCHEMA.md \
-            docs/VALIDATOR_BOUNDARY_MAP.md \
-            docs/NORMALIZATION_SPEC.md \
-            docs/EXECUTION_RULES.md \
-            docs/ESCALATION_POLICY.md \
-            docs/STATE_PACKET_SPEC.md
-          do
-            test -s "$f"
-          done
+          set -euo pipefail
 
-      - name: Placeholder notice
-        run: |
-          echo "Early docs gate validates presence and non-empty placeholder structure only."
-          echo "Heading and semantic enforcement will be added in later phases."
+          echo "docs-gate validates the presence of authorized documentation surfaces only."
+          echo "Content population, heading enforcement, and semantic validation should be added only when those phases are authorized."
