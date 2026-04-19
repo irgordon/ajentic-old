@@ -20,12 +20,16 @@ pub fn append_evidence(
         known_ids.insert(item.id.clone(), true);
     }
 
+    // Phase 3 explicit mapping rule:
+    // path and lines default to empty string because ReducedEvidence
+    // does not provide those fields in this phase.
+
     for item in reduced_evidence.items.iter() {
         existing_evidence.push(Evidence {
             id: item.id.clone(),
             kind: item.kind.clone(),
-            path: String::new(),
-            lines: String::new(),
+            path: String::from(""),
+            lines: String::from(""),
             summary: item.summary.clone(),
         });
     }
