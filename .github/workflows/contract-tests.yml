@@ -1,0 +1,59 @@
+name: contract-tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  contract-shape:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify schema files exist
+        run: |
+          test -f schemas/planner_request.schema.json
+          test -f schemas/planner_response.schema.json
+          test -f schemas/harness_state.schema.json
+          test -f schemas/event_log_entry.schema.json
+          test -f schemas/verifier_result.schema.json
+          test -f schemas/state_packet.schema.json
+          test -f schemas/policy_config.schema.json
+
+      - name: Verify placeholder schema contents
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          files = [
+              "schemas/planner_request.schema.json",
+              "schemas/planner_response.schema.json",
+              "schemas/harness_state.schema.json",
+              "schemas/event_log_entry.schema.json",
+              "schemas/verifier_result.schema.json",
+              "schemas/state_packet.schema.json",
+              "schemas/policy_config.schema.json",
+              "policies/default.policy.json",
+          ]
+
+          for file in files:
+              data = json.loads(Path(file).read_text(encoding="utf-8"))
+              if data != {}:
+                  raise SystemExit(f"{file} is not placeholder-only; expected {{}}")
+          PY
+
+      - name: Verify test directories exist
+        run: |
+          test -d tests/contracts
+          test -d tests/determinism
+          test -d tests/replay
+          test -d tests/policy
+          test -d tests/integration
+
+      - name: Placeholder notice
+        run: |
+          echo "Early contract-tests validates placeholder contract surfaces only."
+          echo "Real schema, policy, determinism, and replay tests belong to later phases."
