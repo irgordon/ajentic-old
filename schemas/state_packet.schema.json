@@ -22,10 +22,10 @@
         "type": "object",
         "properties": {
           "id": { "type": "string" },
-          "label": { "type": "string" },
+          "kind": { "type": "string" },
           "summary": { "type": "string" }
         },
-        "required": ["id", "label", "summary"],
+        "required": ["id", "kind", "summary"],
         "additionalProperties": false
       }
     },
