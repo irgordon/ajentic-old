@@ -21,12 +21,21 @@ jobs:
           components: rustfmt, clippy
 
       - name: Check formatting
-        run: cargo fmt --all -- --check
-
-      - name: Run clippy
-        run: cargo clippy --workspace --all-targets -- -D warnings
-
-      - name: Placeholder notice
+        shell: bash
         run: |
-          echo "Early lint checks formatting and warning-free placeholder Rust only."
-          echo "No additional static policy enforcement is active yet."
+          set -euo pipefail
+          cargo fmt --all -- --check
+
+      - name: Run clippy (warnings are errors)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Lint surface notice
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          echo "lint enforces deterministic formatting and warning-free Rust builds."
+          echo "Additional static analysis or policy enforcement must be explicitly authorized by later phases."
