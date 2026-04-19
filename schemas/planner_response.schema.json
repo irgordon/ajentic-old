@@ -1,1 +1,61 @@
-{}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PlannerResponse",
+  "type": "object",
+  "properties": {
+    "response_id": {
+      "type": "string"
+    },
+    "request_id": {
+      "type": "string"
+    },
+    "summary_text": {
+      "type": "string"
+    },
+    "proposed_edits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "change_summary": {
+            "type": "string"
+          },
+          "patch_text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "change_summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "next_step_indicator": {
+      "type": "string",
+      "enum": [
+        "none",
+        "follow_up",
+        "review",
+        "handoff"
+      ]
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "response_id",
+    "request_id",
+    "summary_text",
+    "proposed_edits",
+    "next_step_indicator"
+  ],
+  "additionalProperties": false
+}

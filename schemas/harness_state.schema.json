@@ -1,1 +1,117 @@
-{}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HarnessState",
+  "type": "object",
+  "properties": {
+    "state_id": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "integer"
+    },
+    "task_metadata": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string"
+        },
+        "task_title": {
+          "type": "string"
+        },
+        "task_description": {
+          "type": "string"
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "task_id",
+        "task_title",
+        "task_description"
+      ],
+      "additionalProperties": false
+    },
+    "windows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "window_id": {
+            "type": "string"
+          },
+          "window_type": {
+            "type": "string",
+            "enum": [
+              "context",
+              "diff",
+              "log",
+              "note"
+            ]
+          },
+          "content_summary": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "window_id",
+          "window_type",
+          "content_summary",
+          "updated_at"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "evidence_list": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "evidence_id": {
+            "type": "string"
+          },
+          "evidence_type": {
+            "type": "string",
+            "enum": [
+              "file",
+              "log",
+              "message",
+              "artifact"
+            ]
+          },
+          "reference": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "evidence_id",
+          "evidence_type",
+          "reference",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "annotations": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "state_id",
+    "revision",
+    "task_metadata",
+    "windows",
+    "evidence_list"
+  ],
+  "additionalProperties": false
+}

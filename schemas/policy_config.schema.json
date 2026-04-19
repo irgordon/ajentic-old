@@ -1,1 +1,117 @@
-{}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PolicyConfig",
+  "type": "object",
+  "properties": {
+    "policy_id": {
+      "type": "string"
+    },
+    "named_classes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "class_name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "class_name",
+          "description",
+          "labels"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "flags": {
+      "type": "object",
+      "properties": {
+        "trace_visible": {
+          "type": "boolean"
+        },
+        "logs_visible": {
+          "type": "boolean"
+        },
+        "notes_visible": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "trace_visible",
+        "logs_visible",
+        "notes_visible"
+      ],
+      "additionalProperties": false
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "token_units": {
+          "type": "number"
+        },
+        "time_units": {
+          "type": "number"
+        },
+        "step_units": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "token_units",
+        "time_units",
+        "step_units"
+      ],
+      "additionalProperties": false
+    },
+    "escalation": {
+      "type": "object",
+      "properties": {
+        "channel_names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "class_names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "contact_points": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "message_template": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel_names",
+        "class_names",
+        "contact_points",
+        "message_template"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "policy_id",
+    "named_classes",
+    "flags",
+    "limits",
+    "escalation"
+  ],
+  "additionalProperties": false
+}

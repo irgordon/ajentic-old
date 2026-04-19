@@ -1,1 +1,107 @@
-{}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StatePacket",
+  "type": "object",
+  "properties": {
+    "packet_id": {
+      "type": "string"
+    },
+    "state_revision": {
+      "type": "integer"
+    },
+    "summary_text": {
+      "type": "string"
+    },
+    "diffs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "diff_id": {
+            "type": "string"
+          },
+          "area": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "diff_id",
+          "area",
+          "description"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "hypothesis_id": {
+            "type": "string"
+          },
+          "statement": {
+            "type": "string"
+          },
+          "confidence_label": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "unspecified"
+            ]
+          }
+        },
+        "required": [
+          "hypothesis_id",
+          "statement",
+          "confidence_label"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "properties": {
+        "token_units": {
+          "type": "number"
+        },
+        "time_units": {
+          "type": "number"
+        },
+        "step_units": {
+          "type": "number"
+        },
+        "budget_class": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "token_units",
+        "time_units",
+        "step_units",
+        "budget_class"
+      ],
+      "additionalProperties": false
+    },
+    "context_snippets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "packet_id",
+    "state_revision",
+    "summary_text",
+    "diffs",
+    "hypotheses",
+    "budgets"
+  ],
+  "additionalProperties": false
+}

@@ -1,1 +1,60 @@
-{}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PlannerRequest",
+  "type": "object",
+  "properties": {
+    "request_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "intent": {
+      "type": "string",
+      "enum": [
+        "analysis",
+        "planning",
+        "revision",
+        "summary"
+      ]
+    },
+    "rationale_text": {
+      "type": "string"
+    },
+    "expected_outcome_text": {
+      "type": "string"
+    },
+    "tool_call": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "name",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "context_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "request_id",
+    "task_id",
+    "intent",
+    "rationale_text",
+    "expected_outcome_text",
+    "tool_call"
+  ],
+  "additionalProperties": false
+}

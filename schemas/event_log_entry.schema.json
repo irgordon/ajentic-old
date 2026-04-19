@@ -1,1 +1,44 @@
-{}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EventLogEntry",
+  "type": "object",
+  "properties": {
+    "entry_id": {
+      "type": "string"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "state_snapshot",
+        "planner_request",
+        "planner_response",
+        "verifier_result",
+        "note"
+      ]
+    },
+    "timestamp": {
+      "type": "string"
+    },
+    "actor": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "entry_id",
+    "event_type",
+    "timestamp",
+    "actor",
+    "payload"
+  ],
+  "additionalProperties": false
+}

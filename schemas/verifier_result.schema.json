@@ -1,1 +1,62 @@
-{}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VerifierResult",
+  "type": "object",
+  "properties": {
+    "result_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "not_evaluated",
+        "in_review",
+        "observed",
+        "flagged"
+      ]
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": [
+              "info",
+              "notice",
+              "warning"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "level",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "evidence_references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "summary_text": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "result_id",
+    "status",
+    "messages",
+    "evidence_references"
+  ],
+  "additionalProperties": false
+}

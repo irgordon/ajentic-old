@@ -1,1 +1,26 @@
-{}
+{
+  "policy_id": "default",
+  "named_classes": [
+    {
+      "class_name": "baseline",
+      "description": "placeholder",
+      "labels": []
+    }
+  ],
+  "flags": {
+    "trace_visible": false,
+    "logs_visible": false,
+    "notes_visible": false
+  },
+  "limits": {
+    "token_units": 0,
+    "time_units": 0,
+    "step_units": 0
+  },
+  "escalation": {
+    "channel_names": [],
+    "class_names": [],
+    "contact_points": [],
+    "message_template": ""
+  }
+}
