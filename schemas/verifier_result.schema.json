@@ -15,10 +15,7 @@
       "type": "object",
       "properties": {
         "path": { "type": "string" },
-        "lines": {
-          "type": "array",
-          "items": { "type": "integer" }
-        }
+        "lines": { "type": "string" }
       },
       "required": ["path", "lines"],
       "additionalProperties": false
