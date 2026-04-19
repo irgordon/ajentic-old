@@ -9,7 +9,10 @@ pub fn apply_budget_updates(budgets: &mut Budgets, intent: &Intent) {
         Intent::Search | Intent::Read | Intent::Summarize | Intent::Stop => {}
     }
 }
-
+// Phase 3 behavior:
+// Budget counters decrement deterministically but do not enforce hard limits.
+// Exhausted counters remain at zero.
+// Enforcement decisions are introduced in later phases.
 fn decrement_if_positive(value: &mut i64) {
     if *value > 0 {
         *value -= 1;
