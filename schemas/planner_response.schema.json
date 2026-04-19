@@ -7,13 +7,13 @@
     "tool_outcome": {
       "type": "object",
       "properties": {
-        "label": { "type": "string" },
-        "data": {
+        "name": { "type": "string" },
+        "payload": {
           "type": "object",
           "additionalProperties": true
         }
       },
-      "required": ["label", "data"],
+      "required": ["name", "payload"],
       "additionalProperties": false
     },
     "reduced_evidence": {
@@ -25,9 +25,10 @@
             "type": "object",
             "properties": {
               "id": { "type": "string" },
+              "kind": { "type": "string" },
               "summary": { "type": "string" }
             },
-            "required": ["id", "summary"],
+            "required": ["id", "kind", "summary"],
             "additionalProperties": false
           }
         }
@@ -38,25 +39,25 @@
     "policy_feedback": {
       "type": "object",
       "properties": {
-        "decision": { "type": "string" },
+        "status_label": { "type": "string" },
         "messages": {
           "type": "array",
           "items": { "type": "string" }
         }
       },
-      "required": ["decision", "messages"],
+      "required": ["status_label", "messages"],
       "additionalProperties": false
     },
     "next_step_metadata": {
       "type": "object",
       "properties": {
-        "hint": { "type": "string" },
+        "step_label": { "type": "string" },
         "tags": {
           "type": "array",
           "items": { "type": "string" }
         }
       },
-      "required": ["hint", "tags"],
+      "required": ["step_label", "tags"],
       "additionalProperties": false
     }
   },
