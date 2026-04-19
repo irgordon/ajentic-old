@@ -1,0 +1,36 @@
+name: security
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'
+
+jobs:
+  dependency-surface-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Verify no third-party Rust dependencies in early phase
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          manifests = [Path("Cargo.toml"), Path("core/Cargo.toml"), Path("cli/Cargo.toml")]
+
+          for manifest in manifests:
+              text = manifest.read_text(encoding="utf-8")
+              if "[dependencies]" in text or "[dev-dependencies]" in text or "[build-dependencies]" in text:
+                  raise SystemExit(f"{manifest} contains dependency sections during early phase")
+          PY
+
+      - name: Placeholder notice
+        run: |
+          echo "Early security workflow only checks dependency-surface minimality."
+          echo "Audit and supply-chain scanning will be added after real dependencies exist."
