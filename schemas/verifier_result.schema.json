@@ -1,1 +1,56 @@
-{}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "verifier_id": { "type": "string" },
+    "verifier_class": {
+      "type": "string",
+      "enum": ["parse", "lint", "compile", "schema", "policy", "tests"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pass", "fail", "error"]
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "path": { "type": "string" },
+        "lines": {
+          "type": "array",
+          "items": { "type": "integer" }
+        }
+      },
+      "required": ["path", "lines"],
+      "additionalProperties": false
+    },
+    "summary": { "type": "string" },
+    "findings": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "message": { "type": "string" }
+            },
+            "required": ["id", "message"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["items"],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "verifier_id",
+    "verifier_class",
+    "status",
+    "scope",
+    "summary",
+    "findings"
+  ],
+  "additionalProperties": false
+}

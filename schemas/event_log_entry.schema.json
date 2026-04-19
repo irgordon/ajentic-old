@@ -1,1 +1,27 @@
-{}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "sequence_number": { "type": "integer" },
+    "task_id": { "type": "string" },
+    "state_revision_before": { "type": "integer" },
+    "state_revision_after": { "type": "integer" },
+    "planner_id": { "type": "string" },
+    "request_digest": { "type": "string" },
+    "tool_result_digest": { "type": "string" },
+    "policy_decision_digest": { "type": "string" },
+    "verifier_outcome_digest": { "type": "string" }
+  },
+  "required": [
+    "sequence_number",
+    "task_id",
+    "state_revision_before",
+    "state_revision_after",
+    "planner_id",
+    "request_digest",
+    "tool_result_digest",
+    "policy_decision_digest",
+    "verifier_outcome_digest"
+  ],
+  "additionalProperties": false
+}

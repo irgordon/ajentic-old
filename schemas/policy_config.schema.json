@@ -1,1 +1,370 @@
-{}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "protocol_version": { "type": "string" },
+    "visibility_limits": {
+      "type": "object",
+      "properties": {
+        "max_visible_lines": { "type": "integer" }
+      },
+      "required": ["max_visible_lines"],
+      "additionalProperties": false
+    },
+    "search_limits": {
+      "type": "object",
+      "properties": {
+        "max_search_results": { "type": "integer" }
+      },
+      "required": ["max_search_results"],
+      "additionalProperties": false
+    },
+    "edit_limits": {
+      "type": "object",
+      "properties": {
+        "max_edit_lines": { "type": "integer" }
+      },
+      "required": ["max_edit_lines"],
+      "additionalProperties": false
+    },
+    "post_edit_requirements": {
+      "type": "object",
+      "properties": {
+        "require_parse_after_edit": { "type": "boolean" },
+        "require_lint_after_edit": { "type": "boolean" }
+      },
+      "required": ["require_parse_after_edit", "require_lint_after_edit"],
+      "additionalProperties": false
+    },
+    "escalation": {
+      "type": "object",
+      "properties": {
+        "allow_hosted_escalation": { "type": "boolean" },
+        "max_escalations_per_task": { "type": "integer" }
+      },
+      "required": ["allow_hosted_escalation", "max_escalations_per_task"],
+      "additionalProperties": false
+    },
+    "planner_class_permissions": {
+      "type": "object",
+      "properties": {
+        "local_default": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "allowed_operations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "find_file",
+                  "search_file",
+                  "search_dir",
+                  "open_file",
+                  "scroll_file",
+                  "show_diff",
+                  "edit_range",
+                  "run_parse",
+                  "run_lint",
+                  "run_compile",
+                  "run_schema_validation",
+                  "run_tests",
+                  "read_failure_summary",
+                  "get_state_packet",
+                  "summarize_context"
+                ]
+              }
+            }
+          },
+          "required": ["enabled", "allowed_operations"],
+          "additionalProperties": false
+        },
+        "hosted_escalation": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "allowed_operations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "find_file",
+                  "search_file",
+                  "search_dir",
+                  "open_file",
+                  "scroll_file",
+                  "show_diff",
+                  "edit_range",
+                  "run_parse",
+                  "run_lint",
+                  "run_compile",
+                  "run_schema_validation",
+                  "run_tests",
+                  "read_failure_summary",
+                  "get_state_packet",
+                  "summarize_context"
+                ]
+              }
+            }
+          },
+          "required": ["enabled", "allowed_operations"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["local_default", "hosted_escalation"],
+      "additionalProperties": false
+    },
+    "verifier_class_permissions": {
+      "type": "object",
+      "properties": {
+        "parse": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "allowed_operations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "find_file",
+                  "search_file",
+                  "search_dir",
+                  "open_file",
+                  "scroll_file",
+                  "show_diff",
+                  "edit_range",
+                  "run_parse",
+                  "run_lint",
+                  "run_compile",
+                  "run_schema_validation",
+                  "run_tests",
+                  "read_failure_summary",
+                  "get_state_packet",
+                  "summarize_context"
+                ]
+              }
+            }
+          },
+          "required": ["enabled", "allowed_operations"],
+          "additionalProperties": false
+        },
+        "lint": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "allowed_operations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "find_file",
+                  "search_file",
+                  "search_dir",
+                  "open_file",
+                  "scroll_file",
+                  "show_diff",
+                  "edit_range",
+                  "run_parse",
+                  "run_lint",
+                  "run_compile",
+                  "run_schema_validation",
+                  "run_tests",
+                  "read_failure_summary",
+                  "get_state_packet",
+                  "summarize_context"
+                ]
+              }
+            }
+          },
+          "required": ["enabled", "allowed_operations"],
+          "additionalProperties": false
+        },
+        "compile": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "allowed_operations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "find_file",
+                  "search_file",
+                  "search_dir",
+                  "open_file",
+                  "scroll_file",
+                  "show_diff",
+                  "edit_range",
+                  "run_parse",
+                  "run_lint",
+                  "run_compile",
+                  "run_schema_validation",
+                  "run_tests",
+                  "read_failure_summary",
+                  "get_state_packet",
+                  "summarize_context"
+                ]
+              }
+            }
+          },
+          "required": ["enabled", "allowed_operations"],
+          "additionalProperties": false
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "allowed_operations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "find_file",
+                  "search_file",
+                  "search_dir",
+                  "open_file",
+                  "scroll_file",
+                  "show_diff",
+                  "edit_range",
+                  "run_parse",
+                  "run_lint",
+                  "run_compile",
+                  "run_schema_validation",
+                  "run_tests",
+                  "read_failure_summary",
+                  "get_state_packet",
+                  "summarize_context"
+                ]
+              }
+            }
+          },
+          "required": ["enabled", "allowed_operations"],
+          "additionalProperties": false
+        },
+        "policy": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "allowed_operations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "find_file",
+                  "search_file",
+                  "search_dir",
+                  "open_file",
+                  "scroll_file",
+                  "show_diff",
+                  "edit_range",
+                  "run_parse",
+                  "run_lint",
+                  "run_compile",
+                  "run_schema_validation",
+                  "run_tests",
+                  "read_failure_summary",
+                  "get_state_packet",
+                  "summarize_context"
+                ]
+              }
+            }
+          },
+          "required": ["enabled", "allowed_operations"],
+          "additionalProperties": false
+        },
+        "tests": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "allowed_operations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "find_file",
+                  "search_file",
+                  "search_dir",
+                  "open_file",
+                  "scroll_file",
+                  "show_diff",
+                  "edit_range",
+                  "run_parse",
+                  "run_lint",
+                  "run_compile",
+                  "run_schema_validation",
+                  "run_tests",
+                  "read_failure_summary",
+                  "get_state_packet",
+                  "summarize_context"
+                ]
+              }
+            }
+          },
+          "required": ["enabled", "allowed_operations"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["parse", "lint", "compile", "schema", "policy", "tests"],
+      "additionalProperties": false
+    },
+    "allowed_operations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "find_file",
+          "search_file",
+          "search_dir",
+          "open_file",
+          "scroll_file",
+          "show_diff",
+          "edit_range",
+          "run_parse",
+          "run_lint",
+          "run_compile",
+          "run_schema_validation",
+          "run_tests",
+          "read_failure_summary",
+          "get_state_packet",
+          "summarize_context"
+        ]
+      }
+    },
+    "denied_operations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "find_file",
+          "search_file",
+          "search_dir",
+          "open_file",
+          "scroll_file",
+          "show_diff",
+          "edit_range",
+          "run_parse",
+          "run_lint",
+          "run_compile",
+          "run_schema_validation",
+          "run_tests",
+          "read_failure_summary",
+          "get_state_packet",
+          "summarize_context"
+        ]
+      }
+    }
+  },
+  "required": [
+    "protocol_version",
+    "visibility_limits",
+    "search_limits",
+    "edit_limits",
+    "post_edit_requirements",
+    "escalation",
+    "planner_class_permissions",
+    "verifier_class_permissions",
+    "allowed_operations",
+    "denied_operations"
+  ],
+  "additionalProperties": false
+}
