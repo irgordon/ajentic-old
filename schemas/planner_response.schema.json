@@ -1,1 +1,72 @@
-{}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "accepted": { "type": "boolean" },
+    "state_revision": { "type": "integer" },
+    "tool_outcome": {
+      "type": "object",
+      "properties": {
+        "label": { "type": "string" },
+        "data": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": ["label", "data"],
+      "additionalProperties": false
+    },
+    "reduced_evidence": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "summary": { "type": "string" }
+            },
+            "required": ["id", "summary"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["items"],
+      "additionalProperties": false
+    },
+    "policy_feedback": {
+      "type": "object",
+      "properties": {
+        "decision": { "type": "string" },
+        "messages": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["decision", "messages"],
+      "additionalProperties": false
+    },
+    "next_step_metadata": {
+      "type": "object",
+      "properties": {
+        "hint": { "type": "string" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["hint", "tags"],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "accepted",
+    "state_revision",
+    "tool_outcome",
+    "reduced_evidence",
+    "policy_feedback",
+    "next_step_metadata"
+  ],
+  "additionalProperties": false
+}

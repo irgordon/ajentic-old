@@ -1,1 +1,124 @@
-{}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "task_id": { "type": "string" },
+    "state_revision": { "type": "integer" },
+    "goal": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": ["active", "paused", "complete", "blocked"]
+    },
+    "planner_tier": {
+      "type": "string",
+      "enum": ["local_default", "hosted_escalation"]
+    },
+    "current_focus": {
+      "type": "object",
+      "properties": {
+        "path": { "type": "string" },
+        "window_start": { "type": "integer" },
+        "window_end": { "type": "integer" },
+        "focus_lines": {
+          "type": "array",
+          "items": { "type": "integer" }
+        }
+      },
+      "required": ["path", "window_start", "window_end", "focus_lines"],
+      "additionalProperties": false
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "text": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["active", "supported", "rejected", "deferred"]
+          }
+        },
+        "required": ["id", "text", "status"],
+        "additionalProperties": false
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "type": "string" },
+          "path": { "type": "string" },
+          "lines": {
+            "type": "array",
+            "items": { "type": "integer" }
+          },
+          "summary": { "type": "string" }
+        },
+        "required": ["id", "kind", "path", "lines", "summary"],
+        "additionalProperties": false
+      }
+    },
+    "recent_actions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "budgets": {
+      "type": "object",
+      "properties": {
+        "remaining_edit_attempts": { "type": "integer" },
+        "remaining_verify_attempts": { "type": "integer" },
+        "remaining_escalations": { "type": "integer" },
+        "max_visible_lines": { "type": "integer" },
+        "max_search_results": { "type": "integer" }
+      },
+      "required": [
+        "remaining_edit_attempts",
+        "remaining_verify_attempts",
+        "remaining_escalations",
+        "max_visible_lines",
+        "max_search_results"
+      ],
+      "additionalProperties": false
+    },
+    "verification_status": {
+      "type": "object",
+      "properties": {
+        "parse": {
+          "type": "string",
+          "enum": ["unknown", "pass", "fail"]
+        },
+        "lint": {
+          "type": "string",
+          "enum": ["unknown", "pass", "fail"]
+        },
+        "compile": {
+          "type": "string",
+          "enum": ["unknown", "pass", "fail"]
+        },
+        "tests": {
+          "type": "string",
+          "enum": ["unknown", "pass", "fail"]
+        }
+      },
+      "required": ["parse", "lint", "compile", "tests"],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "task_id",
+    "state_revision",
+    "goal",
+    "status",
+    "planner_tier",
+    "current_focus",
+    "hypotheses",
+    "evidence",
+    "recent_actions",
+    "budgets",
+    "verification_status"
+  ],
+  "additionalProperties": false
+}

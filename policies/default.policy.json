@@ -1,1 +1,74 @@
-{}
+{
+  "protocol_version": "1.0.0",
+  "visibility_limits": {
+    "max_visible_lines": 80
+  },
+  "search_limits": {
+    "max_search_results": 50
+  },
+  "edit_limits": {
+    "max_edit_lines": 30
+  },
+  "post_edit_requirements": {
+    "require_parse_after_edit": true,
+    "require_lint_after_edit": true
+  },
+  "escalation": {
+    "allow_hosted_escalation": true,
+    "max_escalations_per_task": 1
+  },
+  "planner_class_permissions": {
+    "local_default": {
+      "enabled": true,
+      "allowed_operations": []
+    },
+    "hosted_escalation": {
+      "enabled": true,
+      "allowed_operations": []
+    }
+  },
+  "verifier_class_permissions": {
+    "parse": {
+      "enabled": true,
+      "allowed_operations": []
+    },
+    "lint": {
+      "enabled": true,
+      "allowed_operations": []
+    },
+    "compile": {
+      "enabled": true,
+      "allowed_operations": []
+    },
+    "schema": {
+      "enabled": true,
+      "allowed_operations": []
+    },
+    "policy": {
+      "enabled": true,
+      "allowed_operations": []
+    },
+    "tests": {
+      "enabled": true,
+      "allowed_operations": []
+    }
+  },
+  "allowed_operations": [
+    "find_file",
+    "search_file",
+    "search_dir",
+    "open_file",
+    "scroll_file",
+    "show_diff",
+    "edit_range",
+    "run_parse",
+    "run_lint",
+    "run_compile",
+    "run_schema_validation",
+    "run_tests",
+    "read_failure_summary",
+    "get_state_packet",
+    "summarize_context"
+  ],
+  "denied_operations": []
+}

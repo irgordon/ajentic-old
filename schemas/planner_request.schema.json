@@ -1,1 +1,50 @@
-{}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "task_id": { "type": "string" },
+    "state_revision": { "type": "integer" },
+    "planner_id": { "type": "string" },
+    "intent": {
+      "type": "string",
+      "enum": ["search", "read", "edit", "verify", "summarize", "escalate", "stop"]
+    },
+    "rationale_summary": { "type": "string" },
+    "expected_outcome": { "type": "string" },
+    "tool_call": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "args": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": ["name", "args"],
+      "additionalProperties": false
+    },
+    "fallback": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "args": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": ["name", "args"],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "task_id",
+    "state_revision",
+    "planner_id",
+    "intent",
+    "rationale_summary",
+    "expected_outcome",
+    "tool_call",
+    "fallback"
+  ],
+  "additionalProperties": false
+}

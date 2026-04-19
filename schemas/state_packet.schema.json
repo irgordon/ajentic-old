@@ -1,1 +1,93 @@
-{}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "task_summary": { "type": "string" },
+    "active_hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "text": { "type": "string" },
+          "status": { "type": "string" }
+        },
+        "required": ["id", "text", "status"],
+        "additionalProperties": false
+      }
+    },
+    "decision_grade_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "summary": { "type": "string" }
+        },
+        "required": ["id", "label", "summary"],
+        "additionalProperties": false
+      }
+    },
+    "current_window": {
+      "type": "object",
+      "properties": {
+        "path": { "type": "string" },
+        "start": { "type": "integer" },
+        "end": { "type": "integer" },
+        "focus_lines": {
+          "type": "array",
+          "items": { "type": "integer" }
+        }
+      },
+      "required": ["path", "start", "end", "focus_lines"],
+      "additionalProperties": false
+    },
+    "recent_diff_summary": {
+      "type": "object",
+      "properties": {
+        "files": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "summary": { "type": "string" }
+      },
+      "required": ["files", "summary"],
+      "additionalProperties": false
+    },
+    "budgets": {
+      "type": "object",
+      "properties": {
+        "remaining_edit_attempts": { "type": "integer" },
+        "remaining_verify_attempts": { "type": "integer" },
+        "remaining_escalations": { "type": "integer" },
+        "max_visible_lines": { "type": "integer" },
+        "max_search_results": { "type": "integer" }
+      },
+      "required": [
+        "remaining_edit_attempts",
+        "remaining_verify_attempts",
+        "remaining_escalations",
+        "max_visible_lines",
+        "max_search_results"
+      ],
+      "additionalProperties": false
+    },
+    "primary_failure_summaries": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "recent_action_summary": { "type": "string" }
+  },
+  "required": [
+    "task_summary",
+    "active_hypotheses",
+    "decision_grade_evidence",
+    "current_window",
+    "recent_diff_summary",
+    "budgets",
+    "primary_failure_summaries",
+    "recent_action_summary"
+  ],
+  "additionalProperties": false
+}
