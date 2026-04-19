@@ -1,4 +1,4 @@
-use std::collections::HashSet;
+use std::collections::BTreeSet;
 
 use super::entry::LedgerEntry;
 
@@ -27,7 +27,7 @@ pub fn validate_entry(
         });
     }
 
-    let mut seen_evidence_ids: HashSet<&str> = HashSet::new();
+    let mut seen_evidence_ids: BTreeSet<&str> = BTreeSet::new();
     for evidence in &entry.evidence_snapshot {
         if !seen_evidence_ids.insert(evidence.id.as_str()) {
             return Err(LedgerIntegrityError::DuplicateEvidenceId {
