@@ -12,8 +12,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Verify schema files exist
+      - name: Verify schema and policy files exist
+        shell: bash
         run: |
+          set -euo pipefail
+
           test -f schemas/planner_request.schema.json
           test -f schemas/planner_response.schema.json
           test -f schemas/harness_state.schema.json
@@ -21,9 +24,13 @@ jobs:
           test -f schemas/verifier_result.schema.json
           test -f schemas/state_packet.schema.json
           test -f schemas/policy_config.schema.json
+          test -f policies/default.policy.json
 
-      - name: Verify placeholder schema contents
+      - name: Verify schema and policy files are valid JSON objects
+        shell: bash
         run: |
+          set -euo pipefail
+
           python - <<'PY'
           import json
           from pathlib import Path
@@ -41,19 +48,23 @@ jobs:
 
           for file in files:
               data = json.loads(Path(file).read_text(encoding="utf-8"))
-              if data != {}:
-                  raise SystemExit(f"{file} is not placeholder-only; expected {{}}")
+              if not isinstance(data, dict):
+                  raise SystemExit(f"{file} must contain a top-level JSON object")
           PY
 
-      - name: Verify test directories exist
+      - name: Verify authorized test directories exist
+        shell: bash
         run: |
+          set -euo pipefail
+
           test -d tests/contracts
           test -d tests/determinism
-          test -d tests/replay
           test -d tests/policy
-          test -d tests/integration
 
-      - name: Placeholder notice
+      - name: Contract surface notice
+        shell: bash
         run: |
-          echo "Early contract-tests validates placeholder contract surfaces only."
-          echo "Real schema, policy, determinism, and replay tests belong to later phases."
+          set -euo pipefail
+
+          echo "contract-tests validates authorized contract and policy surfaces only."
+          echo "Replay and broader integration checks should be added only when those phases are authorized."
