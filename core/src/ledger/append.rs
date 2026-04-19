@@ -2,7 +2,7 @@ use super::entry::LedgerEntry;
 use super::integrity::{validate_entry, LedgerIntegrityError};
 
 #[derive(Debug, Default, Clone)]
-pub struct InMemoryLedger {
+pub struct Ledger {
     entries: Vec<LedgerEntry>,
 }
 
@@ -11,7 +11,7 @@ pub enum LedgerAppendError {
     Integrity(LedgerIntegrityError),
 }
 
-impl InMemoryLedger {
+impl Ledger {
     #[must_use]
     pub fn len(&self) -> usize {
         self.entries.len()
