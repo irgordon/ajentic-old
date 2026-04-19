@@ -4,7 +4,7 @@ use super::entry::LedgerEntry;
 
 pub fn validate_entry(entry: &LedgerEntry) -> Result<(), String> {
     if entry.revision <= 0 {
-        return Err(String::from("ledger revision must be sequential and start at 1"));
+        return Err(String::from("ledger revision must be positive (starting at 1)"));
     }
 
     validate_evidence_id_consistency(&entry.evidence_snapshot)?;
