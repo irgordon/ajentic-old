@@ -16,21 +16,31 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
 
       - name: Verify workspace manifests exist
+        shell: bash
         run: |
+          set -euo pipefail
+
           test -f Cargo.toml
           test -f rust-toolchain.toml
           test -f core/Cargo.toml
-          test -f cli/Cargo.toml
 
-      - name: Verify placeholder crate entrypoints exist
+      - name: Verify required crate entrypoints exist
+        shell: bash
         run: |
+          set -euo pipefail
+
           test -f core/src/lib.rs
-          test -f cli/src/main.rs
 
       - name: Cargo check
-        run: cargo check --workspace --all-targets
-
-      - name: Placeholder notice
+        shell: bash
         run: |
-          echo "Phase 0/0.1 CI only validates workspace shape and parseability."
-          echo "Build, test, and enforcement expansion belong to later phases."
+          set -euo pipefail
+          cargo check --workspace --all-targets
+
+      - name: CI surface notice
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          echo "ci validates workspace shape and successful workspace checking for the current authorized phase."
+          echo "Additional build, test, and enforcement expansion should be added only when explicitly authorized."
