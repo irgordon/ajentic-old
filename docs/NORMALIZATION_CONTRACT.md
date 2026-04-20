@@ -183,3 +183,22 @@ The following rules are binding:
 - normalization must remain stable under the declared execution environment
 - normalization must not feed back into replay or canonical state
 - normalization must preserve defined input unit boundaries
+
+## 14. Normalization Trust Boundary Rule
+
+Normalization MUST treat authoritative typed inputs as already validated by prior-phase integrity and replay mechanisms.
+
+Normalization MUST NOT independently re-validate authoritative invariants that are guaranteed by earlier authoritative phases.
+
+Normalization MAY validate structural conditions required for projection feasibility, including:
+
+- input type correctness
+- projection schema compatibility
+- deterministic serialization feasibility
+- explicit unit boundary presence
+
+Normalization MUST fail if projection cannot be performed mechanically.
+
+Normalization MUST NOT enforce semantic correctness, policy correctness, or cross-field logical validity that belongs to integrity, replay, or other authoritative validation surfaces.
+
+Normalization failure conditions are limited to projection feasibility, not authoritative correctness.
