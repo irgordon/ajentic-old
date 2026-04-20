@@ -7,9 +7,17 @@ use crate::serialization::ledger_codec::{deserialize_entry, serialize_entry};
 
 const STORAGE_MAGIC_HEADER: &[u8] = b"AJENTIC_LEDGER_V1\n";
 const LENGTH_PREFIX_BYTES: usize = 8;
+const DEFAULT_LEDGER_PATH: &str = "ajentic.ledger";
 
-pub fn save_ledger_history<P: AsRef<Path>>(path: P, entries: &[LedgerEntry]) -> io::Result<()> {
-    let path = path.as_ref();
+pub fn save_ledger(entries: &[LedgerEntry]) -> io::Result<()> {
+    save_ledger_at_path(Path::new(DEFAULT_LEDGER_PATH), entries)
+}
+
+pub fn load_ledger() -> io::Result<Vec<LedgerEntry>> {
+    load_ledger_from_path(Path::new(DEFAULT_LEDGER_PATH))
+}
+
+fn save_ledger_at_path(path: &Path, entries: &[LedgerEntry]) -> io::Result<()> {
     let parent = path.parent().unwrap_or_else(|| Path::new("."));
     let temporary_path = temporary_ledger_path(path)?;
 
@@ -38,8 +46,12 @@ pub fn save_ledger_history<P: AsRef<Path>>(path: P, entries: &[LedgerEntry]) -> 
     sync_directory(parent)
 }
 
-pub fn load_ledger_history<P: AsRef<Path>>(path: P) -> io::Result<Vec<LedgerEntry>> {
-    let bytes = fs::read(path)?;
+fn load_ledger_from_path(path: &Path) -> io::Result<Vec<LedgerEntry>> {
+    let bytes = match fs::read(path) {
+        Ok(bytes) => bytes,
+        Err(error) if error.kind() == ErrorKind::NotFound => return Ok(Vec::new()),
+        Err(error) => return Err(error),
+    };
 
     if !bytes.starts_with(STORAGE_MAGIC_HEADER) {
         return Err(io::Error::new(
