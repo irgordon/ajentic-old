@@ -8,7 +8,6 @@ and this project adheres to a structured versioning model:
 - **v0.x.0** — Major changes (new capabilities, structural shifts, or phase transitions)
 - **x.0.0** — Stable releases (production-ready milestones)
 
-## [0.0.3] - 2026-04-20
 ## [0.0.4] - 2026-04-20
 ### Added
 - Implemented Phase 6 Task 2 deterministic entry normalization in `core/src/normalization/normalizer.rs` via `normalize_entry(entry: &LedgerEntry)`.
