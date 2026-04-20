@@ -109,6 +109,10 @@ fn temporary_ledger_path(path: &Path) -> io::Result<PathBuf> {
 }
 
 fn write_and_swap(path: &Path, temporary_path: &Path, bytes: &[u8]) -> io::Result<()> {
+    if temporary_path.exists() {
+        fs::remove_file(temporary_path)?;
+    }
+
     let mut temp_file = OpenOptions::new()
         .create_new(true)
         .write(true)

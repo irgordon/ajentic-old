@@ -53,8 +53,11 @@ pub fn serialize_entry(entry: &LedgerEntry) -> Vec<u8> {
         },
     };
 
-    serde_json::to_vec(&encoded)
-        .expect("serialization of typed LedgerEntry should succeed for valid contract types")
+    serde_json::to_vec(&encoded).unwrap_or_else(|error| {
+        panic!(
+            "serialization of typed LedgerEntry should succeed for valid contract types: {error}"
+        )
+    })
 }
 
 pub fn deserialize_entry(bytes: &[u8]) -> Result<LedgerEntry, String> {
