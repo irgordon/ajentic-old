@@ -7,14 +7,12 @@ use serde::{Deserialize, Serialize};
 const SERIALIZATION_VERSION: u32 = 1;
 
 #[derive(Serialize)]
-#[serde(deny_unknown_fields)]
 struct SerializedLedgerEntryRef<'a> {
     version: u32,
     entry: LedgerEntryRef<'a>,
 }
 
 #[derive(Serialize)]
-#[serde(deny_unknown_fields)]
 struct LedgerEntryRef<'a> {
     revision: i64,
     planner_request: &'a PlannerRequest,
