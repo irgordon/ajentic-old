@@ -8,6 +8,18 @@ and this project adheres to a structured versioning model:
 - **v0.x.0** — Major changes (new capabilities, structural shifts, or phase transitions)
 - **x.0.0** — Stable releases (production-ready milestones)
 
+## [0.0.3] - 2026-04-20
+### Added
+- Implemented deterministic typed ledger entry serialization in `core/src/serialization/ledger_codec.rs` using an explicit serialization version envelope and strict decoding.
+- Implemented deterministic typed ledger entry deserialization with explicit failure on invalid bytes or unsupported serialization version.
+- Implemented mechanical ledger history persistence in `core/src/storage/ledger_store.rs` with explicit entry boundaries, exact order preservation, and non-repairing load failure behavior.
+- Implemented atomic save behavior via write-then-rename and durability sync steps before authoritative visibility.
+- Established a deterministic persisted ledger container format (`AJENTIC_LEDGER_V1`) with per-entry length framing.
+
+### Notes
+- Persistence and serialization remain non-authoritative surfaces; replay over typed entries remains the sole identity verifier.
+- Task 2 behavior is mechanical only and does not alter ledger append/replay/integrity semantics.
+
 ## [0.0.2] - 2026-04-20
 ### Added
 - Established Phase 5 scaffolding for persistence and serialization, including new directories:
