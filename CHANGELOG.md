@@ -8,6 +8,26 @@ and this project adheres to a structured versioning model:
 - **v0.x.0** — Major changes (new capabilities, structural shifts, or phase transitions)
 - **x.0.0** — Stable releases (production-ready milestones)
 
+## [0.0.2] - 2026-04-20
+### Added
+- Established Phase 5 scaffolding for persistence and serialization, including new directories:
+  - `core/src/storage/`
+  - `core/src/serialization/`
+  - `tests/persistence/`, `tests/serialization/`, `tests/replay_identity/`
+- Added authoritative Phase 5 contract documents:
+  - `STORAGE_CONTRACT.md`
+  - `SERIALIZATION_RULES.md`
+  - `PERSISTENCE_RULES.md`
+  - `PHASE_BOUNDARY_RULES.md`
+- Defined cross-run identity preservation as the governing success condition for persistence:
+  - `replay(entries) == replay(load(save(entries)))`
+- Introduced execution determinism, atomicity visibility, non-repair failure semantics, and version authority rules as binding invariants.
+- Formalized Phase 5 as a membrane-crossing phase with strict authority preservation and non-authoritative storage/serialization surfaces.
+
+### Notes
+This entry reflects **specification and boundary definition only**.  
+No persistence or serialization behavior has been implemented yet.
+
 ## [0.0.1] - 2026-04-20
 ### Added
 - Introduced deterministic typed ledger replay that reconstructs harness state directly from typed ledger entries.
