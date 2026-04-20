@@ -1,5 +1,5 @@
 use crate::contracts::harness_state::{
-    Budgets, CurrentFocus, Evidence, HarnessState, HarnessStateStatus, PlannerTier,
+    Budgets, CurrentFocus, HarnessState, HarnessStateStatus, PlannerTier,
     VerificationCheckStatus, VerificationStatus,
 };
 
@@ -50,9 +50,12 @@ pub fn replay(entries: &[LedgerEntry]) -> Result<HarnessState, LedgerReplayError
     let mut expected_revision = replay_state.state_revision + 1;
 
     for entry in entries {
-        validate_entry(entry, expected_revision).map_err(LedgerReplayError::Integrity)?;
+        validate_entry(entry, expected_revision)
+            .map_err(LedgerReplayError::Integrity)?;
 
-        if !evidence_matches_snapshot(&entry.resulting_state.evidence, &entry.evidence_snapshot) {
+        // Option A: resulting_state is authoritative.
+        // evidence_snapshot is a consistency surface only.
+        if entry.resulting_state.evidence != entry.evidence_snapshot {
             return Err(LedgerReplayError::EvidenceSnapshotMismatch {
                 revision: entry.revision,
             });
@@ -63,18 +66,4 @@ pub fn replay(entries: &[LedgerEntry]) -> Result<HarnessState, LedgerReplayError
     }
 
     Ok(replay_state)
-}
-
-fn evidence_matches_snapshot(resulting_evidence: &[Evidence], snapshot: &[Evidence]) -> bool {
-    resulting_evidence.len() == snapshot.len()
-        && resulting_evidence
-            .iter()
-            .zip(snapshot.iter())
-            .all(|(left, right)| {
-                left.id == right.id
-                    && left.kind == right.kind
-                    && left.path == right.path
-                    && left.lines == right.lines
-                    && left.summary == right.summary
-            })
 }
