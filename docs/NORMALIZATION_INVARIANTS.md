@@ -102,6 +102,24 @@ Normalization results become visible only after complete successful normalizatio
 
 Partial normalized output must not be treated as a successful authoritative or valid result.
 
+## 12a. Projection Feasibility Constraint
+
+Normalization failure conditions are limited to projection feasibility.
+
+Normalization MUST NOT fail due to semantic validity, policy correctness, logical consistency, or integrity rules enforced by prior authoritative phases.
+
+Normalization failure is permitted only when deterministic projection cannot be performed mechanically.
+
+Permitted projection feasibility failures include, but are not limited to:
+
+- structural type incompatibility
+- projection schema incompatibility
+- deterministic serialization infeasibility
+- explicit unit boundary absence
+- environment incompatibility with declared normalization version
+
+Normalization MUST NOT enforce semantic or integrity correctness rules already guaranteed by prior authoritative validation surfaces.
+
 ## 13. Normalization Scope Invariant
 
 Normalization must preserve input unit boundaries.
@@ -139,7 +157,17 @@ Normalization is complete only when all required projections defined by the norm
 
 Partial completion is not valid completion.
 
-## 17. Phase Boundary Invariant
+## 17. Ledger-Level Completion Rule
+
+Normalization completion for ledger-level normalization is defined only when all entries in the authoritative input ledger have been successfully normalized as one deterministic operation.
+
+Entry-level normalization success does not constitute ledger-level normalization completion.
+
+Partial ledger normalization is not valid completion.
+
+Ledger-level normalization MUST produce a complete normalized ledger or an explicit failure.
+
+## 18. Phase Boundary Invariant
 
 Future phases must not weaken or reinterpret these invariants without explicit authoritative phase governance.
 
@@ -158,3 +186,4 @@ In particular, future phases must not weaken:
 - failure visibility
 - input unit boundary preservation
 - execution determinism
+- ledger-level completion semantics
