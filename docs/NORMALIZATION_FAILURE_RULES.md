@@ -41,6 +41,30 @@ Malformed authoritative entries or malformed authoritative state must not be nor
 
 Malformed input must produce failure, not projection.
 
+## 5a. Projection Feasibility Failure Rule
+
+Normalization failure conditions are limited to projection feasibility.
+
+Normalization MUST fail only when deterministic projection cannot be performed mechanically.
+
+Normalization MUST NOT fail due to:
+
+- semantic correctness violations
+- policy validation failures
+- cross-field logical inconsistencies
+- integrity rules enforced by prior authoritative phases
+- replay correctness checks
+
+Normalization failure is permitted only when projection feasibility cannot be satisfied, including:
+
+- structural type incompatibility
+- projection schema incompatibility
+- deterministic serialization infeasibility
+- explicit unit boundary absence
+- declared execution environment incompatibility
+
+Normalization failure conditions are mechanical, not semantic.
+
 ## 6. Failure Authority Preservation Rule
 
 Normalization failure must not weaken typed authority.
@@ -111,7 +135,23 @@ Failure must not cause normalization to feed back into canonical state or replay
 
 Normalization failure must not produce substitute authoritative material.
 
-## 13. Future-Phase Failure Rule
+## 13. Failure Scope Isolation Rule
+
+Normalization failure must remain confined to projection feasibility evaluation.
+
+Normalization failure must not introduce new validation responsibilities that belong to other authoritative system phases.
+
+Normalization MUST NOT:
+
+- duplicate integrity validation logic
+- reinterpret replay correctness conditions
+- enforce policy or semantic validation rules
+- create parallel validation surfaces
+- redefine authoritative correctness boundaries
+
+Normalization failure is a projection boundary condition, not a correctness judgment.
+
+## 14. Future-Phase Failure Rule
 
 Future phases must not weaken normalization failure rules.
 
@@ -122,8 +162,9 @@ Later phases must not introduce:
 - inferred substitute values
 - authority-elevating recovery
 - partial-success reinterpretation
+- failure reinterpretation as degraded success
 
-## 14. Phase 6 Failure Summary
+## 15. Phase 6 Failure Summary
 
 The following rules are binding:
 
@@ -131,9 +172,11 @@ The following rules are binding:
 - silent repair is prohibited
 - inference of missing values is prohibited
 - malformed authoritative inputs must not be normalized
+- failure conditions are limited to projection feasibility
 - failure must not weaken typed authority
 - failure must not alter replay identity
 - normalized output becomes visible only after complete success
 - partial normalization results are not valid success states
 - failure behavior must be deterministic
 - failure must remain isolated to the normalization surface
+- normalization failure must not duplicate validation responsibilities
