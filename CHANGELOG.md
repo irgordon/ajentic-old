@@ -9,6 +9,18 @@ and this project adheres to a structured versioning model:
 - **x.0.0** — Stable releases (production-ready milestones)
 
 ## [0.0.3] - 2026-04-20
+## [0.0.4] - 2026-04-20
+### Added
+- Implemented Phase 6 Task 2 deterministic entry normalization in `core/src/normalization/normalizer.rs` via `normalize_entry(entry: &LedgerEntry)`.
+- Added explicit normalization identity envelope fields (`normalization_version`, `declared_environment`, `unit_scope`) in normalized output.
+- Added deterministic malformed-input failure behavior for normalization without repair or inference.
+- Added normalization module exports in `core/src/normalization/mod.rs`.
+
+### Notes
+- Normalization remains a read-only, non-authoritative projection surface and does not mutate canonical state or replay inputs.
+- Normalized output remains version-bound and environment-bound by explicit identifiers.
+
+## [0.0.3] - 2026-04-20
 ### Added
 - Implemented deterministic typed ledger entry serialization in `core/src/serialization/ledger_codec.rs` using an explicit serialization version envelope and strict decoding.
 - Implemented deterministic typed ledger entry deserialization with explicit failure on invalid bytes or unsupported serialization version.
