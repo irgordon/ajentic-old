@@ -8,16 +8,6 @@ and this project adheres to a structured versioning model:
 - **v0.x.0** — Major changes (new capabilities, structural shifts, or phase transitions)
 - **x.0.0** — Stable releases (production-ready milestones)
 
-## [0.0.4] - 2026-04-20
-### Added
-- Implemented Phase 6 Task 2 deterministic normalization in `core/src/normalization/normalizer.rs` with explicit normalization/environment identity fields.
-- Added mechanical entry-level normalization via `normalize_entry(entry: &LedgerEntry)` that produces read-only projections without mutating authoritative typed inputs.
-- Added ledger-level normalization via `normalize_ledger(entries: &[LedgerEntry])` that preserves authoritative global entry ordering and explicit unit boundaries.
-- Added explicit normalization `Result`-based projection surface constrained to mechanical typed entry/ledger projection only (no semantic validation, no repair, no authority elevation).
-
-### Notes
-- Normalization remains a derivative, non-authoritative projection surface and does not alter canonical state, replay identity, append semantics, or integrity semantics.
-
 ## [0.0.5] - 2026-04-22
 ### Added
 - Implemented Phase 7 Task 2 deterministic execution transfer in `core/src/execution/transfer.rs` with explicit transfer identity binding via `EXECUTION_TRANSFER_VERSION`.
@@ -27,6 +17,16 @@ and this project adheres to a structured versioning model:
 
 ### Notes
 - Execution transfer remains a derivative, non-authoritative surface with atomic success visibility and no scheduling, policy, or concurrency semantics.
+
+## [0.0.4] - 2026-04-20
+### Added
+- Implemented Phase 6 Task 2 deterministic normalization in `core/src/normalization/normalizer.rs` with explicit normalization/environment identity fields.
+- Added mechanical entry-level normalization via `normalize_entry(entry: &LedgerEntry)` that produces read-only projections without mutating authoritative typed inputs.
+- Added ledger-level normalization via `normalize_ledger(entries: &[LedgerEntry])` that preserves authoritative global entry ordering and explicit unit boundaries.
+- Added explicit normalization `Result`-based projection surface constrained to mechanical typed entry/ledger projection only (no semantic validation, no repair, no authority elevation).
+
+### Notes
+- Normalization remains a derivative, non-authoritative projection surface and does not alter canonical state, replay identity, append semantics, or integrity semantics.
 
 ## [0.0.3] - 2026-04-20
 ### Added
