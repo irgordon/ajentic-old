@@ -10,13 +10,13 @@ Temporal-fairness invariants define observable system behavior only. They do not
 
 ## 2. Deterministic Fairness Invariant
 
-identical transfer sequences MUST produce identical fairness metadata
+Identical transfer sequences MUST produce identical fairness metadata.
 
 Determinism applies to fairness-visible behavior only.
 
 ## 3. Fairness Identity Invariant
 
-fairness metadata MUST remain identical across runs under the same version and environment
+Fairness metadata MUST remain identical across runs under the same version and environment.
 
 Derived metadata, diagnostics, indexes, or summaries MUST NOT redefine fairness identity.
 
@@ -24,7 +24,7 @@ Any fairness-identity change without explicit version-governed identity change i
 
 ## 4. No-Policy Invariant
 
-fairness MUST NOT introduce scheduling, fairness policy, or prioritization
+Fairness MUST NOT introduce scheduling, fairness policy, or prioritization.
 
 Temporal fairness MUST NOT introduce concurrency semantics.
 
@@ -32,13 +32,13 @@ Temporal fairness is mechanical metadata assignment only.
 
 ## 5. Canonical Preservation Invariant
 
-fairness MUST NOT alter typed canonical state
+Fairness MUST NOT alter typed canonical state.
 
 Canonical state identity before and after fairness computation MUST remain unchanged.
 
 ## 6. Replay Preservation Invariant
 
-fairness MUST NOT alter replay results
+Fairness MUST NOT alter replay results.
 
 Replay correctness MUST remain independent of temporal fairness existence, success, or failure.
 
@@ -46,7 +46,7 @@ Replay correctness MUST NOT depend on fairness completion or fairness failure ou
 
 ## 7. Normalization Preservation Invariant
 
-fairness MUST NOT alter normalized outputs
+Fairness MUST NOT alter normalized outputs.
 
 Normalization identity and normalization semantics MUST remain unchanged by temporal fairness.
 
@@ -54,25 +54,25 @@ Normalization correctness MUST remain independent of temporal fairness outcomes.
 
 ## 8. Transfer Preservation Invariant
 
-fairness MUST NOT alter execution-transfer results
+Fairness MUST NOT alter execution-transfer results.
 
 Execution-transfer identity and execution-transfer semantics MUST remain unchanged by temporal fairness.
 
-## 9. Transfer Independence Rule
+## 9. Transfer Independence Invariant
 
-execution-transfer correctness MUST remain independent of fairness metadata existence, success, or failure.
+Execution-transfer correctness MUST remain independent of fairness metadata existence, success, or failure.
 
 Execution-transfer correctness MUST NOT depend on fairness completion, fairness availability, or fairness failure outcomes.
 
 ## 10. Ordering Preservation Invariant
 
-fairness MUST NOT reorder execution-transfer sequences
+Fairness MUST NOT reorder execution-transfer sequences.
 
 Temporal fairness preserves existing transfer ordering but does not define or establish ordering.
 
 ## 11. Execution Determinism Invariant
 
-fairness MUST remain stable under the declared execution environment
+Fairness MUST remain stable under the declared execution environment.
 
 Fairness behavior MUST NOT vary with:
 
@@ -83,16 +83,19 @@ Fairness behavior MUST NOT vary with:
 - heuristic evaluation
 - policy interpretation
 - nondeterministic time sources
+- wall-clock time
+- elapsed runtime duration
+- external time synchronization sources
 
 ## 12. Environment Stability Rule
 
-the environment version MUST be a compile-time constant and part of the fairness identity boundary
+The environment version MUST be a compile-time constant and part of the fairness identity boundary.
 
 Environment version identity is observable and deterministic.
 
 ## 13. System-Wide Environment Version Rule
 
-the environment version MUST be defined once as a system-wide compile-time constant
+The environment version MUST be defined once as a system-wide compile-time constant.
 
 All fairness identity checks MUST reference that single authoritative definition.
 
@@ -100,27 +103,29 @@ Multiple environment version definitions are invalid.
 
 ## 14. Version Binding Rule
 
-fairness metadata MUST be associated with the fairness version that produced it
+Fairness metadata MUST be associated with the fairness version that produced it.
 
 Fairness-visible output without explicit fairness-version binding is invalid.
 
 ## 15. No Intermediate Visibility Rule
 
-no intermediate fairness state may be externally observable prior to completion
+No intermediate fairness state may be externally observable prior to completion.
 
 Intermediate fairness preparation, staging, or evaluation states MUST remain internal.
 
 ## 16. Failure Visibility Rule
 
-fairness results become visible ONLY after complete success
+Fairness results become visible ONLY after complete success.
 
 Partial fairness output is not valid success.
 
 Failure visibility is limited to deterministic failure classification.
 
+Temporal fairness failure evaluation MUST NOT duplicate validation responsibilities enforced by execution-transfer or earlier authoritative phases.
+
 ## 17. Completion Rule
 
-fairness computation is complete ONLY when all required fairness outputs are produced
+Fairness computation is complete ONLY when all required fairness outputs are produced.
 
 Completion is atomic.
 
