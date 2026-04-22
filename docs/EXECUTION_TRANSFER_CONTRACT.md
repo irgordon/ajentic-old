@@ -12,6 +12,8 @@ Execution transfer exists only to move active execution control between already-
 
 Execution transfer is the deterministic reassignment of the active execution context from one authoritative execution state to another without altering state content.
 
+Execution transfer does not change state ownership, lifecycle status, resource authority, or policy meaning.
+
 ## 3. Scope
 
 This contract defines:
@@ -132,6 +134,8 @@ Execution transfer results must not:
 - become authoritative replay inputs
 - become authoritative canonical inputs
 
+Replay, canonical state, and normalization MUST NOT depend on execution transfer results as prerequisites for correctness or identity.
+
 ## 12. Required Invariants
 
 The following invariants are binding for this contract:
@@ -163,6 +167,8 @@ Execution transfer failure MUST NOT:
 
 Transfer outputs become externally visible only after complete successful transfer.
 
+No intermediate transfer state may be externally observable prior to transfer completion.
+
 ## 14. Frozen Boundaries and Non-Modifiable Surfaces
 
 Execution transfer rules must preserve the Phase 6 freeze and MUST NOT modify:
@@ -175,6 +181,8 @@ Execution transfer rules must preserve the Phase 6 freeze and MUST NOT modify:
 - normalization semantics
 - persistence semantics
 - serialization semantics
+
+Execution transfer MUST NOT reorder execution history or ledger entries.
 
 ## 15. Future-Phase Stability Rule
 
