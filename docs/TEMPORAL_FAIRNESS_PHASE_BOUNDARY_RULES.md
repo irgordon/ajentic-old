@@ -1,138 +1,213 @@
-# TEMPORAL_FAIRNESS_PHASE_BOUNDARY_RULES.md
+# TEMPORAL_FAIRNESS_INVARIANTS.md
 
 ## 1. Purpose
 
-This document defines authoritative cross-phase boundary rules for temporal fairness introduced in AJENTIC Phase 8 Task 1.
+This document defines the authoritative temporal-fairness invariants for AJENTIC Phase 8 Task 1.
 
-Temporal fairness is a deterministic membrane-crossing metadata surface that must preserve the deterministic spine and authority hierarchy established in Phases 1 through 7.
+These invariants are mechanical, deterministic, and enforceable without interpretive policy judgment.
 
-These rules define structural stability requirements across future phases.
+Temporal-fairness invariants define observable system behavior only. They do not define policy, scheduling, coordination, lifecycle behavior, or authority reassignment.
 
-They do not define policy, coordination, scheduling, or lifecycle behavior.
+Temporal fairness is an observational metadata mechanism operating strictly downstream of execution-transfer completion.
 
-## 2. Scope
+## 2. Deterministic Fairness Invariant
 
-This document governs:
+Identical execution-transfer sequences under the same temporal-fairness version and the same environment version MUST produce identical fairness metadata and identical fairness-visible outcomes.
 
-- cross-phase stability for temporal-fairness rules
-- authority preservation across later phases
-- non-authoritative temporal-fairness surfaces
-- future-phase prohibitions
-- temporal-fairness-version governance
-- environment identity governance
+Determinism applies to fairness-visible behavior only.
 
-This document does not define implementation details.
+Fairness behavior MUST remain invariant under replay.
 
-## 3. Authority Preservation Rule
+## 3. Fairness Identity Invariant
 
-Future phases MUST preserve the authority hierarchy exactly as established:
+Fairness metadata MUST remain identical across runs under the same:
 
-- typed canonical state remains authoritative system state
-- typed ledger entries remain authoritative execution history
-- replay remains authoritative replay verifier
-- normalization remains derivative
-- execution transfer remains derivative and non-authoritative
-- temporal fairness remains derivative and non-authoritative
+- temporal-fairness version
+- execution-transfer version
+- execution environment version
 
-Temporal fairness must remain subordinate to the existing authority chain.
+Derived metadata, diagnostics, indexes, summaries, or representations MUST NOT redefine fairness identity.
 
-No later phase may make temporal fairness authoritative directly or indirectly.
+Any fairness-identity change without explicit version-governed identity change is invalid.
 
-Authority relationships defined in earlier phases are binding.
+## 4. No-Policy Invariant
 
-## 4. Temporal-Fairness Non-Authority Rule
+Temporal fairness MUST NOT introduce:
 
-Temporal-fairness outputs and metadata MUST remain non-authoritative.
+- scheduling behavior
+- fairness policy
+- prioritization logic
+- concurrency semantics
+- eligibility determination
+- readiness determination
+- entitlement determination
 
-Future phases MUST NOT treat temporal-fairness surfaces as authoritative state, authoritative history, replay truth, canonical identity, normalization truth, or execution-transfer authority.
+Temporal fairness is mechanical metadata assignment only.
 
-Temporal-fairness surfaces are observational only.
+## 5. Canonical Preservation Invariant
 
-## 5. Replay / Canonical / Normalization / Transfer Non-Feedback Rule
+Temporal fairness MUST NOT alter typed canonical state.
 
-Future phases MUST NOT allow temporal fairness to feed back into:
+Canonical state identity before and after fairness computation MUST remain identical.
 
-- replay semantics or replay identity
-- canonical state semantics or canonical identity
-- normalization semantics or normalization identity
-- execution-transfer semantics or execution-transfer identity
+Temporal fairness MUST NOT trigger canonical state transitions.
 
-Temporal-fairness outputs MUST NOT become prerequisites for replay correctness, canonical identity, normalization identity, or execution-transfer correctness.
+## 6. Replay Preservation Invariant
 
-## 6. No-Policy Boundary Rule
+Temporal fairness MUST NOT alter replay results.
 
-Future phases MUST NOT introduce scheduling, prioritization, fairness policy, policy interpretation, or concurrency semantics into temporal fairness.
+Replay correctness MUST remain independent of temporal fairness:
 
-Temporal fairness remains mechanical metadata assignment only.
+- execution
+- success
+- failure
+- availability
+- absence
 
-## 7. Eligibility Prohibition Boundary Rule
+Replay identity MUST remain invariant regardless of fairness computation.
 
-Future phases MUST NOT allow fairness metadata to define eligibility, readiness, or entitlement for execution transfer.
+## 7. Normalization Preservation Invariant
 
-Eligibility, readiness, and entitlement remain outside temporal-fairness authority.
+Temporal fairness MUST NOT alter normalized outputs.
 
-## 8. No-Inference / No-Repair Boundary Rule
+Normalization identity and normalization semantics MUST remain unchanged by temporal fairness.
 
-Future phases MUST NOT allow temporal fairness to infer, repair, or synthesize authoritative data.
+Normalization correctness MUST remain independent of temporal fairness outcomes.
 
-Temporal-fairness failure must terminate evaluation rather than modify authoritative state.
+## 8. Transfer Preservation Invariant
 
-## 9. Cross-Phase Stability Rule
+Temporal fairness MUST NOT alter execution-transfer results.
 
-Later phases MUST NOT weaken or reinterpret Phase 8 temporal-fairness contract, invariants, or failure rules.
+Execution-transfer identity and execution-transfer semantics MUST remain unchanged by temporal fairness.
 
-Any future extension must preserve deterministic temporal-fairness semantics and existing authority boundaries.
+## 9. Transfer Independence Invariant
 
-Extensions may refine implementation but must not redefine system truth.
+Execution-transfer correctness MUST remain independent of fairness metadata existence, success, or failure.
 
-## 10. Phase Boundary Invariant
+Execution-transfer correctness MUST NOT depend on:
 
-Future phases MUST NOT weaken or reinterpret Phase 8 rules.
+- fairness completion
+- fairness availability
+- fairness failure outcomes
+- fairness metadata presence
 
-Any change that weakens deterministic behavior, identity stability, authority neutrality, visibility guarantees, completion guarantees, or authority preservation is prohibited.
+Execution-transfer evaluation MUST complete before fairness evaluation begins.
 
-## 11. Version Governance Rule
+## 10. Ordering Preservation Invariant
 
-Temporal-fairness version governance is mandatory.
+Temporal fairness MUST NOT reorder execution-transfer sequences.
 
-Future phases MUST:
+Temporal fairness preserves transfer ordering exactly as received.
 
-- keep temporal-fairness version explicit
-- increment temporal-fairness version when fairness-visible identity changes
-- prohibit silent fairness-identity changes
-- preserve version-to-output binding
+Temporal fairness MUST NOT establish ordering.
+
+## 11. Execution Determinism Invariant
+
+Temporal fairness MUST remain stable under the declared execution environment.
+
+Fairness behavior MUST NOT vary with:
+
+- runtime timing
+- host-local nondeterminism
+- process-local nondeterminism
+- random values
+- heuristic evaluation
+- policy interpretation
+- nondeterministic time sources
+- wall-clock time
+- elapsed runtime duration
+- external time synchronization sources
+
+Temporal fairness MUST derive behavior exclusively from deterministic input data.
+
+## 12. Environment Stability Rule
+
+The execution environment version MUST be a compile-time constant and part of the fairness identity boundary.
+
+Environment version identity is observable and deterministic.
+
+Fairness behavior MUST remain stable across identical environment versions.
+
+## 13. System-Wide Environment Version Rule
+
+The execution environment version MUST be defined once as a system-wide compile-time constant.
+
+All fairness identity checks MUST reference that single authoritative definition.
+
+Multiple environment version definitions are invalid.
+
+## 14. Version Binding Rule
+
+Fairness metadata MUST be explicitly bound to the temporal-fairness version that produced it.
+
+Fairness-visible output without explicit fairness-version binding is invalid.
 
 Version identity is part of fairness identity.
 
-## 12. Environment Identity Rule
+## 15. Atomic Completion Rule
 
-Execution environment identity is part of fairness identity.
+Temporal fairness computation is atomic.
 
-Future phases MUST:
+Fairness results become externally visible ONLY after complete successful computation.
 
-- preserve the environment version as a system-wide compile-time constant
-- preserve environment identity as fairness-identity-relevant
-- prohibit treating environment-sensitive differences as equivalent without explicit governance
+Partial fairness output is invalid.
 
-Environment identity must remain deterministic and observable.
+Incomplete fairness computation is failure.
 
-## 13. Non-Authoritative Surface Rule
+No intermediate fairness state may be externally observable.
 
-The following temporal-fairness-related surfaces are non-authoritative:
+## 16. Failure Visibility Rule
+
+Temporal fairness failure MUST be explicit and deterministic.
+
+Failure visibility is limited to deterministic failure classification.
+
+Temporal fairness failure MUST NOT:
+
+- repair input
+- infer missing authoritative values
+- synthesize authoritative data
+- modify canonical state
+- modify replay behavior
+- modify execution-transfer results
+
+Temporal fairness failure evaluation MUST NOT duplicate validation responsibilities enforced by execution-transfer or earlier authoritative phases.
+
+## 17. Completion Rule
+
+Fairness computation is complete ONLY when all required fairness outputs are produced.
+
+Completion is atomic.
+
+Any missing required fairness output is failure.
+
+Partial completion is invalid.
+
+## 18. Non-Authoritative Surface Invariant
+
+Temporal-fairness surfaces are non-authoritative.
+
+The following surfaces MUST remain observational only:
 
 - fairness metadata
 - fairness diagnostics
-- fairness summaries
 - fairness indexes
+- fairness summaries
 - fairness transport representations
 
-These surfaces may support operations mechanically but MUST NOT define system truth.
+These surfaces MUST NOT become:
 
-## 14. Frozen Surface Preservation Rule
+- authoritative state
+- authoritative history
+- replay truth
+- canonical identity
+- execution-transfer authority
 
-Future phases MUST NOT use temporal fairness to modify frozen Phase 7 surfaces:
+## 19. Frozen-Surface Invariant
 
-- `ExecutionState` structure
+Temporal fairness MUST NOT modify frozen Phase 7 surfaces:
+
+- ExecutionState structure
 - execution-transfer semantics
 - replay semantics
 - append semantics
@@ -141,29 +216,54 @@ Future phases MUST NOT use temporal fairness to modify frozen Phase 7 surfaces:
 - persistence semantics
 - serialization semantics
 
-Frozen surfaces remain binding across phases.
+Temporal fairness MUST NOT modify authority boundaries defined in earlier phases.
 
-## 15. Future-Phase Modification Rule
+## 20. Fairness Neutrality Invariant
 
-A future phase may modify temporal fairness only if all of the following remain true:
+Temporal fairness MUST remain behaviorally neutral.
 
-- authority chain is preserved
-- temporal fairness remains non-authoritative
-- deterministic fairness and fairness identity stability are preserved
-- no-policy, no-inference, and no-repair behavior are preserved
-- replay/canonical/normalization/transfer non-feedback is preserved
-- version and environment governance remain explicit
-- fairness never defines eligibility, readiness, or entitlement
+Temporal fairness MUST NOT:
 
-Any modification that violates these conditions is invalid.
+- trigger lifecycle transitions
+- trigger authority reassignment
+- trigger policy evaluation
+- trigger scheduling behavior
+- introduce coordination semantics
+- define eligibility, readiness, or entitlement
 
-## 16. Boundary Summary
+Temporal fairness records metadata only.
 
-The following rules are binding:
+## 21. Non-Dependency Invariant
 
-- temporal fairness remains deterministic and mechanical
-- temporal fairness remains non-authoritative
-- temporal fairness must not feed back into replay, canonical state, normalization, or execution transfer
-- temporal fairness must not introduce scheduling, policy, prioritization, fairness entitlement, or concurrency semantics
-- temporal-fairness version and environment identity remain explicit and identity-relevant
-- future phases must not weaken or reinterpret Phase 8 rules
+System correctness MUST NOT depend on temporal-fairness outcomes.
+
+The following system behaviors MUST remain correct regardless of fairness:
+
+- replay
+- canonical state
+- normalization
+- execution transfer
+- persistence
+- serialization
+
+Temporal fairness is not a prerequisite for system correctness.
+
+## 22. Phase Boundary Invariant
+
+Future phases MUST NOT weaken or reinterpret Phase 8 temporal-fairness rules.
+
+Later phases MUST NOT weaken:
+
+- deterministic fairness behavior
+- fairness identity stability
+- no-policy behavior
+- canonical preservation
+- replay preservation
+- normalization preservation
+- transfer preservation
+- transfer independence
+- ordering preservation
+- visibility and completion rules
+- environment identity constraints
+- version identity constraints
+- authority neutrality
