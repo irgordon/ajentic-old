@@ -8,6 +8,16 @@ and this project adheres to a structured versioning model:
 - **v0.x.0** — Major changes (new capabilities, structural shifts, or phase transitions)
 - **x.0.0** — Stable releases (production-ready milestones)
 
+## [0.0.5] - 2026-04-22
+### Added
+- Implemented Phase 7 Task 2 deterministic execution transfer in `core/src/execution/transfer.rs` with explicit transfer identity binding via `EXECUTION_TRANSFER_VERSION`.
+- Added a system-wide, compile-time `EXECUTION_ENVIRONMENT_VERSION` constant for transfer identity observability and environment-stable execution transfer behavior.
+- Added mechanical `transfer_execution(current: &ExecutionState)` behavior that preserves canonical/replay/normalization identity by cloning authoritative typed execution state without mutation.
+- Added fixed `ExecutionTransferError` failure classification with explicit malformed-state rejection and no repair/inference/synthesis behavior.
+
+### Notes
+- Execution transfer remains a derivative, non-authoritative surface with atomic success visibility and no scheduling, policy, or concurrency semantics.
+
 ## [0.0.4] - 2026-04-20
 ### Added
 - Implemented Phase 6 Task 2 deterministic normalization in `core/src/normalization/normalizer.rs` with explicit normalization/environment identity fields.
