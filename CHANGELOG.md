@@ -18,6 +18,16 @@ and this project adheres to a structured versioning model:
 ### Notes
 - Normalization remains a derivative, non-authoritative projection surface and does not alter canonical state, replay identity, append semantics, or integrity semantics.
 
+## [0.0.5] - 2026-04-22
+### Added
+- Implemented Phase 7 Task 2 deterministic execution transfer in `core/src/execution/transfer.rs` with explicit transfer identity binding via `EXECUTION_TRANSFER_VERSION`.
+- Added a system-wide, compile-time `EXECUTION_ENVIRONMENT_VERSION` constant for transfer identity observability and environment-stable execution transfer behavior.
+- Added mechanical `transfer_execution(current: &ExecutionState)` behavior that preserves canonical/replay/normalization identity by cloning authoritative typed execution state without mutation.
+- Added fixed `ExecutionTransferError` failure classification with explicit malformed-state rejection and no repair/inference/synthesis behavior.
+
+### Notes
+- Execution transfer remains a derivative, non-authoritative surface with atomic success visibility and no scheduling, policy, or concurrency semantics.
+
 ## [0.0.3] - 2026-04-20
 ### Added
 - Implemented deterministic typed ledger entry serialization in `core/src/serialization/ledger_codec.rs` using an explicit serialization version envelope and strict decoding.
