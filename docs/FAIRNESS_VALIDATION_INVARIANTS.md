@@ -6,13 +6,19 @@ This document defines authoritative Phase 9 fairness-validation invariants.
 
 These invariants are deterministic, mechanical, non-authoritative, and enforceable without policy interpretation.
 
+Invariants define structural correctness constraints only.
+
+Invariants do not define behavior, policy, scheduling, coordination, or recovery semantics.
+
+---
+
 ## 2. Required Verbatim Invariants
 
 Deterministic Validation Invariant: identical fairness inputs MUST produce identical validation results
 
 Validation Identity Invariant: validation results MUST remain identical across runs under the same version and environment
 
-Validation Identity Rule: validation identity is defined solely by fairness input metadata, the validation version identifier, and the execution environment version. Derived diagnostics, logs, or summaries MUST NOT redefine validation identity.
+Validation Identity Invariant: validation identity is defined solely by fairness input metadata, the validation version identifier, and the execution environment version. Derived diagnostics, logs, or summaries MUST NOT redefine validation identity.
 
 No-Policy Invariant: validation MUST NOT introduce scheduling, fairness policy, prioritization, or coordination semantics
 
@@ -26,23 +32,37 @@ Transfer Preservation Invariant: validation MUST NOT alter execution-transfer re
 
 Fairness Preservation Invariant: validation MUST NOT alter fairness metadata
 
-Fairness Independence Rule: fairness correctness MUST remain independent of validation success or failure
+Fairness Independence Invariant: fairness correctness MUST remain independent of validation success or failure
 
 Ordering Preservation Invariant: validation MUST NOT reorder fairness metadata sequences
 
-Evaluation Ordering Determinism Rule: validation evaluation order MUST be deterministic and invariant across runs under the same version and environment.
+Evaluation Ordering Determinism Invariant: validation evaluation order MUST be deterministic and invariant across runs under the same validation version and environment version
 
 Execution Determinism Invariant: validation MUST remain stable under the declared execution environment
 
-Environment Stability Rule: the environment version MUST be a compile-time constant and part of the validation identity boundary
+Environment Stability Invariant: the environment version MUST be a compile-time constant and part of the validation identity boundary
 
-System-Wide Environment Version Rule: the environment version MUST be defined once as a system-wide compile-time constant
+System-Wide Environment Version Invariant: the environment version MUST be defined once as a system-wide compile-time constant
 
-Version Binding Rule: validation output MUST be associated with the validation version that produced it
+Version Binding Invariant: validation output MUST be associated with the validation version that produced it
 
-Atomic Success Visibility Rule: validation results become externally visible only after complete successful validation. No intermediate validation state may be externally observable.
+Atomic Success Visibility Invariant: validation results become externally visible only after complete successful validation
 
-No Intermediate Visibility Rule: no intermediate validation state may be externally observable prior to completion
+No Intermediate Visibility Invariant: no intermediate validation state may be externally observable prior to completion
+
+Evaluation Dependency Closure Invariant: validation evaluation outcomes MUST depend only on fairness input metadata, validation version, and execution environment version
+
+Validation MUST NOT depend on:
+
+- runtime timing
+- wall-clock time
+- elapsed duration
+- host scheduling behavior
+- container traversal order
+- nondeterministic iteration behavior
+- external system state
+
+---
 
 ## 3. Non-Authoritative Surface Invariant
 
@@ -58,6 +78,10 @@ Validation outputs, diagnostics, logs, summaries, and transport forms MUST NOT b
 - transfer authority
 - fairness authority
 
+Validation surfaces describe validation feasibility outcomes only.
+
+---
+
 ## 4. Identity Boundary Invariant
 
 Validation identity is defined only by:
@@ -68,6 +92,10 @@ Validation identity is defined only by:
 
 No derived or presentation-only artifact may redefine validation identity.
 
+Identity boundary evaluation MUST be deterministic.
+
+---
+
 ## 5. Atomic Completion and Visibility Invariant
 
 Validation completion is atomic.
@@ -75,6 +103,10 @@ Validation completion is atomic.
 No intermediate validation state is externally visible.
 
 Only complete successful validation may become externally visible.
+
+Partial validation completion is invalid.
+
+---
 
 ## 6. Frozen Surface Preservation Invariant
 
@@ -88,6 +120,10 @@ Validation MUST NOT modify frozen surfaces from Phases 1-8, including:
 - persistence semantics
 - serialization semantics
 
+Validation is observational only.
+
+---
+
 ## 7. Future-Phase Invariant Preservation
 
 Future phases MUST preserve every invariant in this document without reinterpretation.
@@ -96,9 +132,18 @@ Future phases MUST NOT:
 
 - make validation authoritative
 - add policy semantics
-- add scheduling or coordination semantics
-- add inference, repair, or synthesis behavior
-- weaken identity, determinism, or atomic visibility guarantees
+- add scheduling semantics
+- add coordination semantics
+- add inference behavior
+- add repair behavior
+- add synthesis behavior
+- weaken identity guarantees
+- weaken determinism guarantees
+- weaken atomic visibility guarantees
+
+Invariant preservation is mandatory across phases.
+
+---
 
 ## 8. Validation Failure Behavior Invariant
 
@@ -112,3 +157,7 @@ Validation failure MUST NOT:
 - alter execution-transfer identity
 - alter fairness identity
 - expose partial validation success
+
+Failure classification is structural only.
+
+Failure behavior does not modify system state.
